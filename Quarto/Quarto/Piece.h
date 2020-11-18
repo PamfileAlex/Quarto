@@ -27,6 +27,7 @@ private:
 	Style style : 1;
 
 public:
+	Piece() = default;
 	Piece(Color, Shape, Height, Style);
 	Color getColor() const;
 	Shape getShape() const;
