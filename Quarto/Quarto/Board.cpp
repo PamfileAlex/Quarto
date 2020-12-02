@@ -6,6 +6,8 @@ std::optional<Piece>& Board::operator[](const position& pos) {
 	//uint8_t column = pos.second;
 	//std::tie(line, column) = pos;
 	const auto& [line, column] = pos;
+	if (line < 0 || line>4 || column < 0 || column>4)
+		throw "Invalid position";
 	return board[line * 4 + column];
 }
 

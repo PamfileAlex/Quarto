@@ -10,7 +10,7 @@ Piece UnusedPieces::choosePiece(const std::string& key) {
 	if (extracted)
 		return std::move(extracted.mapped());
 	else
-		throw "Not Found";
+		throw "Piece not Found";
 }
 
 std::ostream& operator<<(std::ostream& output, const UnusedPieces& unusedPieces) {
