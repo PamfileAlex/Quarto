@@ -1,17 +1,20 @@
 #pragma once
+#include <optional>
+#include <fstream>
 #include "Piece.h"
 #include "Board.h"
 #include "UnusedPieces.h"
-#include <optional>
+#include "../Logger/Logger.h"
 
 int main() {
-	//Piece piece(Piece::Color::Black, Piece::Shape::Round, Piece::Height::Short, Piece::Style::Full);
-	//std::cout << piece;
-	//Piece piece(Piece::Color::Black, Piece::Shape::Round, Piece::Height::Short, Piece::Style::Full);
-	UnusedPieces unusedPieces;
-	Board board;
-	std::cout << unusedPieces;
-	board[Board::position(0,0)] = unusedPieces.choosePiece("0101"); //board[{0,0}]
-	std::cout << board;
-	std::cout << unusedPieces;
+	//UnusedPieces unusedPieces;
+	//Board board;
+	//std::cout << unusedPieces;
+	//board[Board::position(0,0)] = unusedPieces.choosePiece("0101"); //board[{0,0}]
+	//std::cout << board;
+	//std::cout << unusedPieces;
+	std::ofstream output("log.txt", std::ios::app);
+	Logger logger(std::cout, Logger::Level::Error);
+	logger.log("Info message", Logger::Level::Info);
+	logger.log("Error message", Logger::Level::Error);
 }
