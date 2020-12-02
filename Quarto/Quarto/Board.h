@@ -12,5 +12,6 @@ public:
 	std::optional<Piece>& operator[](const position&);
 	const std::optional<Piece>& operator[](const position&) const;
 	friend std::ostream& operator<<(std::ostream&, const Board&);
+	bool isFull() const;
 };
 

@@ -20,33 +20,32 @@ void QuartoGame::Run() {
 	UnusedPieces unusedPieces;
 	std::reference_wrapper<Player> pickingPlayer(player1), placingPlayer(player2);
 
-	while (true) {
+	while (!board.isFull()) {
 		system("cls");
 		std::cout << board << std::endl;
 
 		std::cout << "Piese disponibile:" << std::endl;
 		std::cout << unusedPieces;
 
-		std::cout << pickingPlayer << " trebuie sa aleaga o piesa ";
-		std::string pieceName;
-		std::cin >> pieceName;
 		Piece piece;
-		try {
-			piece = unusedPieces.choosePiece(pieceName);
-		}
-		catch (const char* message) {
-			std::cout << message << std::endl;
+		while (true) {
+			try {
+				piece = std::move(pickingPlayer.get().pickPiece(std::cin, unusedPieces));
+				break;
+			}
+			catch (const char* message) {
+				std::cout << message << std::endl;
+			}
 		}
 
-
-		int line, column;
-		std::cout << placingPlayer << " trebuie sa aleaga o pozitie ";
-		std::cin >> line >> column;
-		try {
-			board[{line, column}] = std::move(piece);
-		}
-		catch (const char* message) {
-			std::cout << message << std::endl;
+		while (true) {
+			try {
+				placingPlayer.get().placePiece(std::cin, board, std::move(piece));
+				break;
+			}
+			catch (const char* message) {
+				std::cout << message << std::endl;
+			}
 		}
 
 		std::swap(pickingPlayer, placingPlayer);
